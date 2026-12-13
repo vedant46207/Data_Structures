@@ -212,7 +212,7 @@ int main()
     printf("Number of elements is : %d \n", iRet);
 
 
-    InsertAtPos(&head, 105, 5);
+    InsertAtPos(&head, 105, 4);
     Display(head);
     printf("\n");
     iRet = Count(head);
