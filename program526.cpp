@@ -3,87 +3,84 @@
 
 using namespace std;
 
-#pragma pack(1)
-struct node
+typedef struct node
 {
     int data;
     struct node *next;
     struct node *prev;
-};
 
-typedef struct node NODE;
-typedef struct node *PNODE;
+} NODE, *PNODE;
 
-#pragma pack(1)                             
 class DoublyLL
 {
     public :
-    PNODE first ;
-    int iCount ;
+
+    PNODE first;
+    int iCount;
 
     DoublyLL()
     {
-
-        cout<<"Object of singlyLL created successfully \n";
-        
         first = NULL;
-        iCount =0;
+        iCount = 0;
     }
 
     void InsertFirst(int iNo)
     {
         PNODE newnode = NULL;
+
         newnode = new NODE;
-        newnode ->data = iNo;
-        newnode ->next = NULL;
-        newnode ->prev = NULL;
+        newnode->data = iNo;
+        newnode->next = NULL;
+        newnode->prev = NULL;
 
         if(first == NULL)
         {
             first = newnode;
         }
-        else 
+        else
         {
-            newnode ->next = first;
-            first ->prev = newnode;
+            newnode->next = first;
+            first->prev = newnode;
             first = newnode;
         }
-        iCount++;
+
+        iCount++;                     
     }
+
     void InsertLast(int iNo)
     {
-        PNODE temp = NULL;
         PNODE newnode = NULL;
+        PNODE temp = NULL;
+
         newnode = new NODE;
-        newnode ->data = iNo;
-        newnode ->next = NULL;
-        newnode ->prev = NULL;
+        newnode->data = iNo;
+        newnode->next = NULL;
+        newnode->prev = NULL;
 
         if(first == NULL)
         {
             first = newnode;
         }
-        else 
+        else
         {
             temp = first;
-            while(temp ->next != NULL)
+
+            while(temp->next != NULL)
             {
                 temp = temp->next;
             }
+
             temp->next = newnode;
-            newnode ->prev = temp;
-
+            newnode->prev = temp;
         }
-        iCount++;
 
+        iCount++;                     
     }
-    void InsertAtPos(int iNo,int iPos)
-    {
-        PNODE temp = NULL;
-        if(iPos <= 0 || iPos > iCount +1)
-        {
-            cout <<"Invalid position \n";
 
+    void InsertAtPos(int iNo, int iPos)
+    {
+        if(iPos <= 0 || iPos > iCount + 1)
+        {
             return;
         }
 
@@ -91,93 +88,93 @@ class DoublyLL
         {
             InsertFirst(iNo);
         }
-        else if(iPos == iCount+1)
+        else if(iPos == iCount + 1)
         {
             InsertLast(iNo);
         }
-        else 
+        else
         {
-            temp = first; 
-            int iCnt =0;
             PNODE newnode = NULL;
-            newnode = new NODE;
-            newnode ->data = iNo;
-            newnode ->next = NULL;
-            newnode ->prev = NULL;
+            PNODE temp = NULL;
+            int iCnt = 0;
 
-            for(iCnt =1 ;iCnt < iPos-1; iCnt ++)
+            newnode = new NODE;
+            newnode->data = iNo;      
+            newnode->next = NULL;
+            newnode->prev = NULL;
+
+            temp = first;
+
+            for(iCnt = 1; iCnt < iPos - 1; iCnt++)
             {
                 temp = temp->next;
-            }           
-            newnode ->next = temp->next;
+            }
+
+            newnode->next = temp->next;
             temp->next->prev = newnode;
-            newnode ->prev = temp;
             temp->next = newnode;
+            newnode->prev = temp;
 
-            iCount++;
+            iCount++;                
         }
-
     }
 
     void DeleteFirst()
     {
         PNODE temp = NULL;
+
         if(first == NULL)
         {
             return;
         }
-        else if(first ->next == NULL)
+        else if(first->next == NULL)
         {
             delete first;
-            iCount--;
+            first = NULL;             
         }
-        else 
+        else
         {
             temp = first;
-            first = first ->next;
+            first = first->next;      
             first->prev = NULL;
-            delete temp;
-            iCount--;
+            delete temp;              
         }
-        
-        
+
+        iCount--;                   
     }
+
     void DeleteLast()
-    {   
+    {
         PNODE temp = NULL;
-        PNODE target = NULL;
+
         if(first == NULL)
         {
             return;
         }
-        else if(first ->next == NULL)
+        else if(first->next == NULL)
         {
             delete first;
-            iCount--;
+            first = NULL;      
         }
-        else 
+        else
         {
             temp = first;
+
             while(temp->next->next != NULL)
             {
                 temp = temp->next;
             }
-            target = temp->next;
-            temp->next = temp->next->next;
-            target->next->prev= temp;
-            delete target ;
 
-            iCount--;
+            delete temp->next;
+            temp->next = NULL;
         }
 
-        iCount--;
+        iCount--;   
     }
-    void DeleteAtPos(int iPos)
-    {  
-        PNODE temp = NULL;
-        PNODE target = NULL; 
-        int iCnt =0;
-        if(iPos < 1 || iPos > iCount)
+
+    void DeleteAtPos(int iPos) 
+    {
+        if(iPos <= 0 || iPos > iCount)
         {
             return;
         }
@@ -186,50 +183,89 @@ class DoublyLL
         {
             DeleteFirst();
         }
-        else if (iPos == iCount )
+        else if(iPos == iCount)
         {
             DeleteLast();
         }
-        else 
+        else
         {
+            PNODE temp = NULL;
+            PNODE target = NULL;
+            int iCnt = 0;
+
             temp = first;
-            for(iCnt =1; iCnt < iPos -1 ; iCnt ++)
+
+            for(iCnt = 1; iCnt < iPos - 1; iCnt++)
             {
                 temp = temp->next;
             }
+
             target = temp->next;
+            temp->next = target->next;
+            target->next->prev = temp;
 
-            temp ->next = temp ->next->next;
-            temp ->next->prev = temp;
+            delete target;
 
-            delete target ;
-            iCount --;
+            iCount--; 
         }
-
     }
 
     void Display()
     {
         PNODE temp = first;
-        while(temp!= NULL)
+
+        cout<<"NULL <=> ";
+
+        while(temp != NULL)
         {
             cout<<"| "<<temp->data<<" | <=> ";
             temp = temp->next;
         }
+
         cout<<"NULL"<<endl;
     }
+
     int Count()
     {
-        
         return iCount;
     }
-};
+
+    ~DoublyLL()
+    {
+        while(first != NULL)
+        {
+            DeleteFirst();
+        }
+    }
+
+    DoublyLL(const DoublyLL&) = delete;
+    DoublyLL& operator=(const DoublyLL&) = delete;
+
+}; 
 
 int main()
 {
-
     DoublyLL obj;
 
+    obj.InsertFirst(30);
+    obj.InsertFirst(20);
+    obj.InsertFirst(10);
+
+    obj.InsertLast(40);
+    obj.InsertLast(50);
+
+    obj.Display();
+
+    obj.InsertAtPos(25, 3);
+    obj.Display();
+
+    obj.DeleteFirst();
+    obj.DeleteLast();
+    obj.DeleteAtPos(2);
+
+    obj.Display();
+
+    cout<<"Number of elements are : "<<obj.Count()<<endl;
 
     return EXIT_SUCCESS;
 }
