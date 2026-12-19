@@ -29,16 +29,6 @@ class SinglyCL
             iCount = 0;
         }
 
-        ~SinglyCL()
-        {
-            while(first != NULL)
-            {
-                DeleteFirst();
-            }
-
-            cout << "Object destroyed successfully\n";
-        }
-
         SinglyCL(const SinglyCL&) = delete;
         SinglyCL& operator=(const SinglyCL&) = delete;
 
